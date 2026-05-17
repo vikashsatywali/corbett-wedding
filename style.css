@@ -35,6 +35,11 @@ body {
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    /* Security: Disable Text Selection */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 h1, h2, h3, h4, h5, h6 {

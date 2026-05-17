@@ -94,3 +94,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+
+// --- 6. Security: Disable Inspect Element and Copying ---
+// Disable right-click context menu
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// Disable keyboard shortcuts (F12, Ctrl+Shift+I, Ctrl+U, Ctrl+C, Ctrl+A, etc.)
+document.addEventListener('keydown', e => {
+    // Disable F12
+    if(e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+    }
+    // Disable Ctrl+Shift+I, Ctrl+Shift+J
+    if(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.keyCode === 73 || e.keyCode === 74)) {
+        e.preventDefault();
+        return false;
+    }
+    // Disable Ctrl+U (View Source)
+    if(e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.keyCode === 85)) {
+        e.preventDefault();
+        return false;
+    }
+    // Disable Ctrl+C (Copy), Ctrl+A (Select All)
+    if(e.ctrlKey && (e.key === 'C' || e.key === 'c' || e.key === 'A' || e.key === 'a' || e.keyCode === 67 || e.keyCode === 65)) {
+        e.preventDefault();
+        return false;
+    }
+});
